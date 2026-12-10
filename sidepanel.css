@@ -131,7 +131,10 @@ summary { cursor: pointer; font-size: 12px; }
 .res .l1 .lbl { margin-left: auto; }
 .res .snip { margin-top: 3px; color: var(--mut); font-size: 11px; white-space: normal; }
 
-#main { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+/* #main scrolls when the window is short or settings are open */
+#main { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow-y: auto; }
+#main > * { flex-shrink: 0; }
+.top, .searchrow, .foot { flex-shrink: 0; }
 .stripwrap { position: relative; padding: var(--pd) var(--pd) 0; }
 .striprow { display: flex; align-items: center; gap: 6px; }
 .strip { display: flex; gap: 6px; overflow-x: auto; flex: 1; padding-bottom: 3px; }
@@ -174,8 +177,7 @@ summary { cursor: pointer; font-size: 12px; }
 .lnk { border: 0; padding: 0 4px; color: var(--ac); text-decoration: underline; }
 
 .edw {
-  flex: 1;
-  min-height: 0;
+  flex: 1 0 auto;
   margin: var(--pd) var(--pd) 0;
   padding: var(--pd);
   display: flex;

@@ -244,6 +244,13 @@ function renderStrip() {
     return `<div class="cw${on}"><button data-a="sel" data-id="${n.id}">${dot}<span class="nm">${star}${esc(n.title || "Untitled")}</span></button>` +
       `<button class="dots" data-a="menu" data-id="${n.id}" aria-label="Note options">${svg("dots")}</button></div>`;
   }).join("");
+  // keep the active note visible in the horizontal list
+  const strip = $("strip"), active = strip.querySelector(".cw.on");
+  if (active) {
+    const left = active.offsetLeft - strip.offsetLeft, right = left + active.offsetWidth;
+    if (left < strip.scrollLeft) strip.scrollLeft = left;
+    else if (right > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = right - strip.clientWidth;
+  }
   const rn = $("rn");
   if (rn) { rn.focus(); rn.select(); }
 }
