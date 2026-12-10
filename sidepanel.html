@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-d="comfortable">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Studio Margin</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header class="top">
+    <span class="logo" data-i="notes" data-s="18"></span>
+    <b class="ttl">Studio Margin</b>
+    <button id="gear" class="ib" aria-label="Settings" data-i="sliders"></button>
+  </header>
+
+  <section id="settings" hidden>
+    <div class="grp">
+      <div class="lbl">Notes shown per</div>
+      <div class="seg" id="modeSeg">
+        <button data-v="global">Global</button>
+        <button data-v="site">Site</button>
+        <button data-v="tab">Tab</button>
+      </div>
+      <div class="lbl">Switching never deletes notes.</div>
+    </div>
+    <div class="grp">
+      <div class="lbl">Theme</div>
+      <div class="seg" id="themeSeg">
+        <button data-v="system">System</button>
+        <button data-v="light">Light</button>
+        <button data-v="dark">Dark</button>
+      </div>
+    </div>
+    <div class="grp">
+      <div class="lbl">Accent colour</div>
+      <div id="sws" class="sws"></div>
+    </div>
+    <div class="grp">
+      <div class="lbl">Density</div>
+      <div class="seg" id="denSeg">
+        <button data-v="compact">Compact</button>
+        <button data-v="comfortable">Comfortable</button>
+        <button data-v="spacious">Spacious</button>
+      </div>
+    </div>
+    <div class="grp">
+      <div class="lbl row"><span>Font size</span><span id="fsv"></span></div>
+      <input type="range" id="fs" min="12" max="20" step="1" />
+    </div>
+    <div class="grp top-rule">
+      <div class="lbl">Wallpaper for <b id="wpn"></b> <span id="wpt" class="lbl"></span></div>
+      <div class="btnrow">
+        <button id="wpup"><span data-i="upload" data-s="14"></span>Upload image</button>
+        <button id="wprm">Remove</button>
+      </div>
+      <input type="file" id="wpf" accept="image/*" hidden />
+      <div id="wpp" class="btnrow"></div>
+      <div class="lbl row"><span>Text panel opacity</span><span id="dimv"></span></div>
+      <input type="range" id="dim" min="40" max="100" step="5" />
+    </div>
+    <details id="closedBox" class="grp top-rule">
+      <summary>Closed tab notes (<span id="closedN">0</span>)</summary>
+      <div id="closed"></div>
+    </details>
+  </section>
+
+  <div class="searchrow">
+    <span class="si" data-i="search" data-s="14"></span>
+    <input type="text" id="q" placeholder="Search all notes" aria-label="Search all notes" autocomplete="off" />
+    <button id="qx" class="ib sm" aria-label="Clear search" data-i="x" data-s="14" hidden></button>
+  </div>
+
+  <div id="results" hidden></div>
+
+  <main id="main">
+    <div class="stripwrap">
+      <div class="striprow">
+        <div id="strip" class="strip"></div>
+        <button id="add" class="ib" aria-label="Add note" data-i="plus"></button>
+      </div>
+      <div id="menu" class="menu" hidden></div>
+    </div>
+
+    <div class="favwrap">
+      <div class="lbl fl"><span data-i="star" data-s="12"></span>Favourites</div>
+      <div id="favs" class="favs"></div>
+    </div>
+
+    <div class="viewrow">
+      <div class="seg" id="viewSeg">
+        <button data-v="note" class="on">Note</button>
+        <button data-v="flow">Flowchart</button>
+      </div>
+      <span id="ctx" class="lbl ctx"></span>
+    </div>
+
+    <div id="edw" class="edw">
+      <div id="flowtop" class="ftools" hidden>
+        <button class="pal" data-s="box" title="Click, or drag onto the canvas">Box</button>
+        <button class="pal" data-s="round" title="Click, or drag onto the canvas">Pill</button>
+        <button class="pal" data-s="diamond" title="Click, or drag onto the canvas">Decision</button>
+        <span class="grow"></span>
+        <button id="fundo" class="ib" aria-label="Undo" title="Undo (Ctrl+Z)" data-i="undo" data-s="14"></button>
+        <button id="fredo" class="ib" aria-label="Redo" title="Redo (Ctrl+Y)" data-i="redo" data-s="14"></button>
+        <button id="fdel" class="ib" aria-label="Delete selected" title="Delete selected" data-i="trash" data-s="14"></button>
+      </div>
+      <textarea id="ed" spellcheck="true"></textarea>
+      <div id="cvwrap" class="cvwrap" hidden>
+        <svg id="cv" class="cv" role="img" aria-label="Flowchart canvas"></svg>
+        <input type="text" id="lab" class="lab" aria-label="Label" autocomplete="off" hidden />
+        <div class="zoom">
+          <button id="zo" class="ib" aria-label="Zoom out" data-i="minus" data-s="12"></button>
+          <button id="fit">Fit</button>
+          <button id="zi" class="ib" aria-label="Zoom in" data-i="plus" data-s="12"></button>
+        </div>
+      </div>
+      <div id="flowbot" class="ftools" hidden>
+        <div id="fsws" class="sws mini"></div>
+        <span class="grow"></span>
+        <button id="tidy">Tidy</button>
+        <button id="ftext">Text</button>
+        <button id="fclear">Clear</button>
+        <button id="wide" class="ib" aria-label="Open in a full tab" title="Open in a full tab" data-i="expand" data-s="14"></button>
+      </div>
+      <div id="ghost" class="ghost" hidden></div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <button id="copy" class="primary"><span data-i="copy" data-s="14"></span>Copy for FigJam</button>
+    <button id="exp"><span data-i="download" data-s="14"></span>Export</button>
+    <button id="undo" hidden>Undo</button>
+    <span id="stat" class="lbl stat"></span>
+    <div id="emenu" class="menu emenu" hidden>
+      <button class="mi" data-x="txt">Text (.txt)</button>
+      <button class="mi" data-x="md">Markdown (.md)</button>
+      <button class="mi" data-x="mmd">Mermaid (.mmd)</button>
+      <button class="mi" data-x="svg">Flowchart image (.svg)</button>
+    </div>
+  </footer>
+
+  <script src="flow.js"></script>
+  <script src="canvas.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

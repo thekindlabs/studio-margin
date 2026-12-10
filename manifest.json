@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Studio Margin",
+  "version": "0.2.0",
+  "description": "A warm notepad that stays open beside any site. Multiple notes, favourites, search, flowcharts and wallpapers.",
+  "minimum_chrome_version": "116",
+  "permissions": ["sidePanel", "storage", "unlimitedStorage", "tabs", "contextMenus"],
+  "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "action": {
+    "default_title": "Open Studio Margin",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "open-panel": {
+      "suggested_key": { "default": "Alt+N" },
+      "description": "Open Studio Margin"
+    }
+  }
+}
